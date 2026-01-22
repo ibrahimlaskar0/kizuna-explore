@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kizuna Explore - Discover India | Complete Trip Planning</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-mountain"></i>
+                <span>Kizuna Explore</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#experiences">Food & Culture</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="cta-btn nav-cta">Plan My Trip</button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Explore <span class="highlight">India</span></h1>
+            <p class="hero-subtitle">Complete Trip Planning - From Flights to Food to Hidden Gems Across India</p>
+            
+            <div class="budget-calculator">
+                <h3><i class="fas fa-route"></i> Plan Your Complete Trip</h3>
+                <div class="budget-form">
+                    <div class="input-group full-width">
+                        <label>Where do you want to go?</label>
+                        <select id="destination">
+                            <option value="meghalaya">🏔️ Meghalaya - Abode of Clouds</option>
+                            <option value="kashmir" disabled>❄️ Kashmir - Coming Soon</option>
+                            <option value="rajasthan" disabled>🏜️ Rajasthan - Coming Soon</option>
+                            <option value="kerala" disabled>🌴 Kerala - Coming Soon</option>
+                            <option value="himachal" disabled>⛰️ Himachal Pradesh - Coming Soon</option>
+                            <option value="goa" disabled>🏖️ Goa - Coming Soon</option>
+                            <option value="ladakh" disabled>🗻 Ladakh - Coming Soon</option>
+                            <option value="sikkim" disabled>🏯 Sikkim - Coming Soon</option>
+                            <option value="uttarakhand" disabled>🛕 Uttarakhand - Coming Soon</option>
+                            <option value="northeast" disabled>🌲 Northeast India - Coming Soon</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Your City</label>
+                        <select id="fromCity">
+                            <option value="delhi">Delhi</option>
+                            <option value="mumbai">Mumbai</option>
+                            <option value="bangalore">Bangalore</option>
+                            <option value="kolkata">Kolkata</option>
+                            <option value="chennai">Chennai</option>
+                            <option value="hyderabad">Hyderabad</option>
+                            <option value="pune">Pune</option>
+                            <option value="guwahati">Guwahati (No Flight)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Budget (₹)</label>
+                        <input type="number" id="budget" placeholder="Min ₹3000/person" min="3000" value="15000">
+                    </div>
+                    <div class="input-group">
+                        <label>Duration (Days)</label>
+                        <select id="days">
+                            <option value="1">1 Day (Nearby only)</option>
+                            <option value="2">2 Days</option>
+                            <option value="3">3 Days</option>
+                            <option value="4">4 Days</option>
+                            <option value="5" selected>5 Days</option>
+                            <option value="6">6 Days</option>
+                            <option value="7">7 Days</option>
+                            <option value="10">10 Days</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Travelers</label>
+                        <select id="travelers">
+                            <option value="1">Solo</option>
+                            <option value="2" selected>2 People</option>
+                            <option value="3">3 People</option>
+                            <option value="4">4 People</option>
+                            <option value="5">5+ People</option>
+                        </select>
+                    </div>
+                    <button class="cta-btn" onclick="planCompleteTrip()">
+                        <i class="fas fa-magic"></i> Generate Complete Itinerary
+                    </button>
+                </div>
+                <p class="calculator-note">* Min ₹3,000/person. Includes stays, food, transport & activities</p>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- What's Included -->
+    <section class="features">
+        <div class="container">
+            <div class="feature-cards">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3>Flight Booking</h3>
+                    <p>Best flight deals to Guwahati from your city with budget options</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <h3>Handpicked Stays</h3>
+                    <p>From budget hostels to cozy homestays with local families</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Authentic Khasi Food</h3>
+                    <p>Pre-arranged meals at local homes & hidden eateries</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Secret Spots</h3>
+                    <p>Places 90% tourists never discover - with local guides</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>Complete Trip <span class="highlight">Planning</span></h2>
+                <p>We handle everything - you just pack and enjoy</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Enter Budget & Days</h3>
+                        <p>Tell us your total budget (including flights), number of days, and where you're traveling from. We'll optimize everything to give you the best experience.</p>
+                    </div>
+                    <div class="step-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Get Complete Day-by-Day Plan</h3>
+                        <p>Receive detailed itinerary: which flight to take, where to stay each night, what to eat for every meal, which hidden spots to visit, and exact timings.</p>
+                    </div>
+                    <div class="step-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>We Book Everything</h3>
+                        <p>Confirm and we handle all bookings - flights, stays, local transport, guides, and even reserve tables at authentic local food spots!</p>
+                    </div>
+                    <div class="step-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="destinations">
+        <div class="container">
+            <div class="section-header">
+                <h2>Hidden <span class="highlight">Meghalaya</span></h2>
+                <p>Beyond the tourist trail - places only locals know</p>
+            </div>
+
+            <!-- Hidden Gems -->
+            <h3 class="subsection-title"><i class="fas fa-gem"></i> Hidden Gems (90% Tourists Miss These)</h3>
+            <div class="hidden-gems-grid">
+                <div class="gem-card">
+                    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=400" alt="Krang Suri">
+                    <div class="gem-info">
+                        <h4>Krang Suri Falls</h4>
+                        <p>Turquoise pool in Jaintia Hills - swim in paradise</p>
+                        <span class="gem-price">Entry: ₹20 | 2.5hr from Shillong</span>
+                    </div>
+                </div>
+                <div class="gem-card">
+                    <img src="https://images.unsplash.com/photo-1446034295857-c39f8844fad4?w=400" alt="Kongthong">
+                    <div class="gem-info">
+                        <h4>Kongthong - Whistling Village</h4>
+                        <p>Each person has a unique tune instead of name!</p>
+                        <span class="gem-price">Homestay: ₹600/night | Guide: ₹500</span>
+                    </div>
+                </div>
+                <div class="gem-card">
+                    <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=400" alt="Shnongpdeng">
+                    <div class="gem-info">
+                        <h4>Shnongpdeng</h4>
+                        <p>Cliff jumping, kayaking, riverside camping</p>
+                        <span class="gem-price">Camping: ₹1000/night | Activities: ₹300-500</span>
+                    </div>
+                </div>
+                <div class="gem-card">
+                    <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=400" alt="Wei Sawdong">
+                    <div class="gem-info">
+                        <h4>Wei Sawdong Falls</h4>
+                        <p>Three-tiered secret waterfall - forest trek required</p>
+                        <span class="gem-price">Guide: ₹400 | 2hr trek</span>
+                    </div>
+                </div>
+                <div class="gem-card">
+                    <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400" alt="Mawphlang">
+                    <div class="gem-info">
+                        <h4>Mawphlang Sacred Forest</h4>
+                        <p>800-year-old protected forest with rare species</p>
+                        <span class="gem-price">Guide mandatory: ₹300</span>
+                    </div>
+                </div>
+                <div class="gem-card">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400" alt="Laitlum">
+                    <div class="gem-info">
+                        <h4>Laitlum Canyons</h4>
+                        <p>"End of the World" - dramatic valley views</p>
+                        <span class="gem-price">Free entry | Sunset is magical</span>
+                    </div>
+                </div>
+                <div class="gem-card">
+                    <img src="https://images.unsplash.com/photo-1559827291-72ee739d0d9a?w=400" alt="Krem Puri">
+                    <div class="gem-info">
+                        <h4>Krem Puri Cave</h4>
+                        <p>World's longest sandstone cave (24km)</p>
+                        <span class="gem-price">Guide: ₹600 | Torch required</span>
+                    </div>
+                </div>
+                <div class="gem-card">
+                    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=400" alt="Mawryngkhang">
+                    <div class="gem-info">
+                        <h4>Mawryngkhang Bamboo Trek</h4>
+                        <p>Thrilling bamboo bridge over deep gorge</p>
+                        <span class="gem-price">Guide: ₹500 | Not for faint-hearted!</span>
+                    </div>
+                </div>
+                <div class="gem-card">
+                    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=400" alt="Umiam">
+                    <div class="gem-info">
+                        <h4>Umiam Lake Kayaking</h4>
+                        <p>Early morning kayaking on misty waters</p>
+                        <span class="gem-price">Kayak: ₹400/hr | Boat: ₹250</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Experiences Section -->
+    <section id="experiences" class="food-experiences">
+        <div class="container">
+            <div class="section-header light">
+                <h2>Authentic <span class="highlight">Khasi Cuisine</span></h2>
+                <p>Not restaurant food - real home-cooked meals with families</p>
+            </div>
+            
+            <div class="food-main-grid">
+                <div class="food-card">
+                    <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500" alt="Jadoh">
+                    <div class="food-details">
+                        <h4>Jadoh</h4>
+                        <p>Red rice cooked with pork, turmeric & local spices. The signature Khasi dish.</p>
+                        <span class="food-price">₹80-120 at local eateries</span>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500" alt="Dohneiiong">
+                    <div class="food-details">
+                        <h4>Doh Neiiong</h4>
+                        <p>Pork cooked with black sesame seeds. Rich, nutty, absolutely divine.</p>
+                        <span class="food-price">₹150-200 at homes</span>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=500" alt="Tungrymbai">
+                    <div class="food-details">
+                        <h4>Tungrymbai</h4>
+                        <p>Fermented soybean dish - acquired taste but locals love it!</p>
+                        <span class="food-price">₹60-80</span>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500" alt="Dohkhlieh">
+                    <div class="food-details">
+                        <h4>Dohkhlieh</h4>
+                        <p>Pork salad with onions, ginger & local herbs. Perfect with Kyat (rice beer).</p>
+                        <span class="food-price">₹100-150</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="food-experiences-list">
+                <div class="food-exp-card">
+                    <i class="fas fa-home"></i>
+                    <h4>Home-Cooked Feast</h4>
+                    <p>Full meal with Khasi family - 5+ dishes, stories & culture</p>
+                    <span>₹400-500/person</span>
+                </div>
+                <div class="food-exp-card">
+                    <i class="fas fa-shopping-basket"></i>
+                    <h4>Iewduh Market Tour</h4>
+                    <p>Asia's largest organic market. Taste as you walk!</p>
+                    <span>₹200 (guide) + ₹300 (food)</span>
+                </div>
+                <div class="food-exp-card">
+                    <i class="fas fa-beer"></i>
+                    <h4>Kyat (Rice Beer) Tasting</h4>
+                    <p>Visit local brewery, learn process, taste varieties</p>
+                    <span>₹150-200/person</span>
+                </div>
+                <div class="food-exp-card">
+                    <i class="fas fa-fire"></i>
+                    <h4>Cooking Class</h4>
+                    <p>Learn to make Jadoh & Dohneiiong with a local cook</p>
+                    <span>₹600/person (includes meal)</span>
+                </div>
+            </div>
+
+            <div class="local-eateries">
+                <h3><i class="fas fa-map-pin"></i> Our Secret Food Spots (Not on Google!)</h3>
+                <div class="eatery-grid">
+                    <div class="eatery">
+                        <strong>Mei Ramew's Kitchen</strong>
+                        <p>Laitumkhrah, Shillong • Best Jadoh in town</p>
+                    </div>
+                    <div class="eatery">
+                        <strong>Trattoria</strong>
+                        <p>Police Bazar • Fusion but great for groups</p>
+                    </div>
+                    <div class="eatery">
+                        <strong>City Hut Dhaba</strong>
+                        <p>Shillong • Budget-friendly local food</p>
+                    </div>
+                    <div class="eatery">
+                        <strong>Ka Lyngngam's Home</strong>
+                        <p>Cherrapunji • Homestay meals by appointment</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Reference -->
+    <section class="pricing-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Transparent <span class="highlight">Pricing</span></h2>
+                <p>Real costs so you can plan better (Updated Jan 2026)</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="price-category">
+                    <h4><i class="fas fa-plane"></i> Flights to Guwahati</h4>
+                    <ul>
+                        <li>Delhi: ₹4,000 - ₹8,000</li>
+                        <li>Mumbai: ₹5,500 - ₹10,000</li>
+                        <li>Bangalore: ₹5,000 - ₹9,000</li>
+                        <li>Kolkata: ₹2,500 - ₹5,000</li>
+                    </ul>
+                </div>
+                <div class="price-category">
+                    <h4><i class="fas fa-bed"></i> Accommodation</h4>
+                    <ul>
+                        <li>Hostel Dorm: ₹400-600/night</li>
+                        <li>Budget Hotel: ₹800-1,200/night</li>
+                        <li>Homestay: ₹600-1,000/night</li>
+                        <li>Mid-range Hotel: ₹1,500-2,500/night</li>
+                    </ul>
+                </div>
+                <div class="price-category">
+                    <h4><i class="fas fa-car"></i> Transport</h4>
+                    <ul>
+                        <li>Guwahati-Shillong Sumo: ₹250/person</li>
+                        <li>Shared Taxi/Day: ₹300-500</li>
+                        <li>Private Cab/Day: ₹2,500-3,500</li>
+                        <li>Scooty Rental: ₹500-700/day</li>
+                    </ul>
+                </div>
+                <div class="price-category">
+                    <h4><i class="fas fa-utensils"></i> Food Per Day</h4>
+                    <ul>
+                        <li>Budget: ₹300-500</li>
+                        <li>Comfortable: ₹500-800</li>
+                        <li>Foodie Experience: ₹800-1,200</li>
+                        <li>Home meals: ₹350-500</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Explore the Abode of Clouds?</h2>
+                <p>Get your complete trip planned in 2 minutes - flights, stays, food & hidden gems</p>
+                <div class="cta-buttons">
+                    <button class="cta-btn primary" onclick="document.getElementById('home').scrollIntoView({behavior: 'smooth'})">
+                        <i class="fas fa-magic"></i> Plan My Trip Now
+                    </button>
+                    <button class="cta-btn secondary" onclick="showSampleItinerary()">
+                        <i class="fas fa-eye"></i> See Sample 5-Day Plan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2>Let's Plan Your <span class="highlight">Meghalaya Trip</span></h2>
+                    <p>Have specific requests? Want a custom itinerary? We're based in Shillong and know every hidden corner.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>hello@kizunaexplore.in</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>+91 98765 43210</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Police Bazar, Shillong, Meghalaya</span>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" placeholder="WhatsApp Number" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" placeholder="Your City">
+                            </div>
+                            <div class="form-group">
+                                <input type="number" placeholder="Budget (₹)">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Any specific requests? (dates, interests, dietary restrictions...)" rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="cta-btn">Get Custom Itinerary</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-mountain"></i>
+                        <span>Kizuna Explore</span>
+                    </div>
+                    <p>Your local experts for authentic experiences. Complete trip planning from your city to hidden gems.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Experiences</h4>
+                    <ul>
+                        <li><a href="#">Root Bridge Trek</a></li>
+                        <li><a href="#">Cave Exploration</a></li>
+                        <li><a href="#">Food Tours</a></li>
+                        <li><a href="#">Village Homestays</a></li>
+                        <li><a href="#">Waterfall Chasing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Get Travel Tips</h4>
+                    <p>Subscribe for hidden gems discoveries & exclusive deals</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your email">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Kizuna Explore. Made with ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Trip Plan Modal -->
+    <div id="resultsModal" class="modal">
+        <div class="modal-content trip-plan">
+            <span class="close-modal">&times;</span>
+            <div id="resultsContainer"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
